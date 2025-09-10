@@ -1,0 +1,1381 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ANALISIS EXPLORATORIO &#8212; Mini Proyecto 3 - Machine Learning</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'EDA';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="MODELO DE CLASIFICACION BAYESIANO" href="Modelo_Bayes_.html" />
+    <link rel="prev" title="Clasificación de Enfermedades Cardíacas con Modelos Bayesianos" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Mini Proyecto 3 - Machine Learning - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Mini Proyecto 3 - Machine Learning - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Clasificación de Enfermedades Cardíacas con Modelos Bayesianos
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>ANALISIS EXPLORATORIO</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Modelo_Bayes_.html"><strong>MODELO DE CLASIFICACION BAYESIANO</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/MariFraRi/MiniProyecto3" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/MariFraRi/MiniProyecto3/issues/new?title=Issue%20on%20page%20%2FEDA.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/EDA.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>ANALISIS EXPLORATORIO</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias"><strong>Librerias</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#carga-de-la-base-de-datos"><strong>1. Carga de la base de datos</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vista-inicial-del-dataset"><strong>2. Vista inicial del dataset</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-categoricas"><strong>Variables categóricas</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-numericas"><strong>Variables numéricas</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deteccion-de-datos-faltantes"><strong>3. Deteccion de datos faltantes</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-descriptivo"><strong>4. Analisis Descriptivo</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estadisticas-descriptivas"><strong>Estadísticas descriptivas</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones-clave"><strong>Observaciones clave</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-binarias-categoricas-codificadas"><strong>Variables binarias/categóricas codificadas</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-variables-numericas"><strong>5. Análisis de variables numéricas</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edad-edad"><strong>Edad <code class="docutils literal notranslate"><span class="pre">edad</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#presion-arterial-en-reposo-presion"><strong>Presión arterial en reposo <code class="docutils literal notranslate"><span class="pre">presion</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#colesterol-colesterol"><strong>Colesterol <code class="docutils literal notranslate"><span class="pre">colesterol</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#frecuencia-cardiaca-maxima-frecuencia-max"><strong>Frecuencia cardíaca máxima <code class="docutils literal notranslate"><span class="pre">frecuencia_max</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depresion-del-st-oldpeak"><strong>Depresión del ST <code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-variables-categoricas"><strong>6. Análisis de variables categóricas</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sexo-sexo"><strong>Sexo <code class="docutils literal notranslate"><span class="pre">sexo</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dolor-toracico-dolor-toracico"><strong>Dolor torácico <code class="docutils literal notranslate"><span class="pre">dolor_toracico</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#electrocardiograma-ecg"><strong>Electrocardiograma <code class="docutils literal notranslate"><span class="pre">ecg</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#angina-inducida-por-ejercicio-angina-ejercicio"><strong>Angina inducida por ejercicio <code class="docutils literal notranslate"><span class="pre">angina_ejercicio</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pendiente-del-segmento-st-pendiente"><strong>Pendiente del segmento ST <code class="docutils literal notranslate"><span class="pre">pendiente</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#talasemia-tal"><strong>Talasemia <code class="docutils literal notranslate"><span class="pre">tal</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostico-de-enfermedad-cardiaca-target"><strong>Diagnóstico de enfermedad cardíaca <code class="docutils literal notranslate"><span class="pre">target</span></code></strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mapa-de-correlaciones-entre-variables-numericas"><strong>7. Mapa de correlaciones entre variables numéricas</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones-principales"><strong>Observaciones principales</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado"><strong>8. Analisis Bivariado</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edad-vs-target"><strong><code class="docutils literal notranslate"><span class="pre">Edad</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Target</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#colesterol-vs-target"><strong><code class="docutils literal notranslate"><span class="pre">Colesterol</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Target</span></code></strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deteccion-de-outliers-con-iqr"><strong>9. Detección de outliers con IQR</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deteccion-visual-de-outliers-en-variables-numericas"><strong>10. Detección visual de outliers en variables numéricas</strong></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="analisis-exploratorio">
+<h1><strong>ANALISIS EXPLORATORIO</strong><a class="headerlink" href="#analisis-exploratorio" title="Link to this heading">#</a></h1>
+<section id="librerias">
+<h2><strong>Librerias</strong><a class="headerlink" href="#librerias" title="Link to this heading">#</a></h2>
+<p>En esta sección se importan las librerías necesarias (pandas, seaborn y matplotlib).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="carga-de-la-base-de-datos">
+<h2><strong>1. Carga de la base de datos</strong><a class="headerlink" href="#carga-de-la-base-de-datos" title="Link to this heading">#</a></h2>
+<p>Se define la URL de la base de datos de UCI Heart Disease.
+También se asignan nombres de columnas manualmente para dar contexto a las variables.
+Esto es importante porque el dataset original no viene con encabezados claros.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data&quot;</span>
+<span class="n">columnas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;edad&quot;</span><span class="p">,</span> <span class="s2">&quot;sexo&quot;</span><span class="p">,</span> <span class="s2">&quot;dolor_toracico&quot;</span><span class="p">,</span> <span class="s2">&quot;presion&quot;</span><span class="p">,</span> <span class="s2">&quot;colesterol&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;azucar&quot;</span><span class="p">,</span> <span class="s2">&quot;ecg&quot;</span><span class="p">,</span> <span class="s2">&quot;frecuencia_max&quot;</span><span class="p">,</span> <span class="s2">&quot;angina_ejercicio&quot;</span><span class="p">,</span> <span class="s2">&quot;oldpeak&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;pendiente&quot;</span><span class="p">,</span> <span class="s2">&quot;vessel&quot;</span><span class="p">,</span> <span class="s2">&quot;tal&quot;</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">]</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">columnas</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="vista-inicial-del-dataset">
+<h2><strong>2. Vista inicial del dataset</strong><a class="headerlink" href="#vista-inicial-del-dataset" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Dimensiones del dataset:&quot;</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Dimensiones del dataset: (303, 14)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>edad</th>
+      <th>sexo</th>
+      <th>dolor_toracico</th>
+      <th>presion</th>
+      <th>colesterol</th>
+      <th>azucar</th>
+      <th>ecg</th>
+      <th>frecuencia_max</th>
+      <th>angina_ejercicio</th>
+      <th>oldpeak</th>
+      <th>pendiente</th>
+      <th>vessel</th>
+      <th>tal</th>
+      <th>target</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>63.0</td>
+      <td>1.0</td>
+      <td>1.0</td>
+      <td>145.0</td>
+      <td>233.0</td>
+      <td>1.0</td>
+      <td>2.0</td>
+      <td>150.0</td>
+      <td>0.0</td>
+      <td>2.3</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>6.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>67.0</td>
+      <td>1.0</td>
+      <td>4.0</td>
+      <td>160.0</td>
+      <td>286.0</td>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>108.0</td>
+      <td>1.0</td>
+      <td>1.5</td>
+      <td>2.0</td>
+      <td>3.0</td>
+      <td>3.0</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>67.0</td>
+      <td>1.0</td>
+      <td>4.0</td>
+      <td>120.0</td>
+      <td>229.0</td>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>129.0</td>
+      <td>1.0</td>
+      <td>2.6</td>
+      <td>2.0</td>
+      <td>2.0</td>
+      <td>7.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>37.0</td>
+      <td>1.0</td>
+      <td>3.0</td>
+      <td>130.0</td>
+      <td>250.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>187.0</td>
+      <td>0.0</td>
+      <td>3.5</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>3.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>41.0</td>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>130.0</td>
+      <td>204.0</td>
+      <td>0.0</td>
+      <td>2.0</td>
+      <td>172.0</td>
+      <td>0.0</td>
+      <td>1.4</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>3.0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>El dataset contiene <strong>303 filas y 14 columnas</strong>, combinando variables <strong>categóricas</strong> y <strong>numéricas</strong>. A continuación se muestran las primeras observaciones para verificar la correcta lectura y asignación de nombres de columnas.</p>
+<section id="variables-categoricas">
+<h3><strong>Variables categóricas</strong><a class="headerlink" href="#variables-categoricas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sexo</span></code></strong>: indica el género de la persona (0 = mujer, 1 = hombre).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">dolor_toracico</span></code></strong>: tipo de dolor en el pecho (valores de 1 a 4, que representan distintas categorías clínicas).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ecg</span></code></strong>: resultados del electrocardiograma en reposo (0 = normal, 1 = anormalidad, 2 = hipertrofia).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">angina_ejercicio</span></code></strong>: presencia de angina inducida por ejercicio (0 = no, 1 = sí).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">pendiente</span></code></strong>: pendiente del segmento ST en ejercicio máximo (1 = ascendente, 2 = plano, 3 = descendente).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">vessel</span></code></strong>: número de vasos principales coloreados por fluoroscopia (0–3).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">tal</span></code></strong>: tipo de talasemia (3 categorías: 3 = normal, 6 = defecto fijo, 7 = defecto reversible).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">target</span></code></strong>: variable objetivo que indica diagnóstico de enfermedad cardíaca (0 = ausencia, valores 1–4 = diferentes grados de presencia).</p></li>
+</ul>
+</section>
+<section id="variables-numericas">
+<h3><strong>Variables numéricas</strong><a class="headerlink" href="#variables-numericas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">edad</span></code></strong>: edad de la persona en años (ejemplo: 41, 54, 63).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">presion</span></code></strong>: presión arterial en reposo (mm Hg, valores entre 90–200).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">colesterol</span></code></strong>: nivel sérico de colesterol en mg/dl (ejemplo: 233, 286).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">azucar</span></code></strong>: nivel de glucosa en sangre en ayunas (&gt;120 mg/dl codificado como 1; si no, 0).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">frecuencia_max</span></code></strong>: frecuencia cardíaca máxima alcanzada durante el ejercicio.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong>: depresión del segmento ST inducida por ejercicio respecto al reposo.</p></li>
+</ul>
+</section>
+</section>
+<section id="deteccion-de-datos-faltantes">
+<h2><strong>3. Deteccion de datos faltantes</strong><a class="headerlink" href="#deteccion-de-datos-faltantes" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">faltantes</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Valores faltantes por variable:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">faltantes</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Valores faltantes por variable:
+ edad                0
+sexo                0
+dolor_toracico      0
+presion             0
+colesterol          0
+azucar              0
+ecg                 0
+frecuencia_max      0
+angina_ejercicio    0
+oldpeak             0
+pendiente           0
+vessel              0
+tal                 0
+target              0
+dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>Se evaluó exhaustivamente la presencia de valores nulos mediante <code class="docutils literal notranslate"><span class="pre">df.isna().sum()</span></code>.<br />
+Resultado: <strong>no se encontraron valores faltantes</strong>, lo que asegura que no es necesario aplicar técnicas de imputación o eliminación de datos.</p>
+</section>
+<section id="analisis-descriptivo">
+<h2><strong>4. Analisis Descriptivo</strong><a class="headerlink" href="#analisis-descriptivo" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">background_gradient</span><span class="p">(</span><span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;Blues&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><style type="text/css">
+#T_f9d7a_row0_col0, #T_f9d7a_row1_col0, #T_f9d7a_row1_col1, #T_f9d7a_row1_col2, #T_f9d7a_row1_col3, #T_f9d7a_row1_col4, #T_f9d7a_row1_col6, #T_f9d7a_row1_col7, #T_f9d7a_row2_col0, #T_f9d7a_row3_col0, #T_f9d7a_row4_col0, #T_f9d7a_row5_col0, #T_f9d7a_row5_col1, #T_f9d7a_row5_col2, #T_f9d7a_row5_col3, #T_f9d7a_row5_col4, #T_f9d7a_row5_col5, #T_f9d7a_row5_col6, #T_f9d7a_row5_col7, #T_f9d7a_row6_col0, #T_f9d7a_row6_col1, #T_f9d7a_row6_col3, #T_f9d7a_row6_col4, #T_f9d7a_row6_col7, #T_f9d7a_row7_col0, #T_f9d7a_row8_col0, #T_f9d7a_row8_col1, #T_f9d7a_row8_col2, #T_f9d7a_row8_col3, #T_f9d7a_row8_col4, #T_f9d7a_row8_col5, #T_f9d7a_row8_col6, #T_f9d7a_row8_col7, #T_f9d7a_row9_col0, #T_f9d7a_row9_col1, #T_f9d7a_row9_col3, #T_f9d7a_row9_col4, #T_f9d7a_row9_col5, #T_f9d7a_row10_col0, #T_f9d7a_row10_col7, #T_f9d7a_row11_col0, #T_f9d7a_row11_col1, #T_f9d7a_row11_col3, #T_f9d7a_row11_col4, #T_f9d7a_row11_col5 {
+  background-color: #f7fbff;
+  color: #000000;
+}
+#T_f9d7a_row0_col1, #T_f9d7a_row0_col6 {
+  background-color: #ccdff1;
+  color: #000000;
+}
+#T_f9d7a_row0_col2 {
+  background-color: #d6e5f4;
+  color: #000000;
+}
+#T_f9d7a_row0_col3, #T_f9d7a_row0_col4 {
+  background-color: #cadef0;
+  color: #000000;
+}
+#T_f9d7a_row0_col5 {
+  background-color: #caddf0;
+  color: #000000;
+}
+#T_f9d7a_row0_col7 {
+  background-color: #dceaf6;
+  color: #000000;
+}
+#T_f9d7a_row1_col5, #T_f9d7a_row2_col7, #T_f9d7a_row6_col5, #T_f9d7a_row6_col6, #T_f9d7a_row9_col6, #T_f9d7a_row10_col1, #T_f9d7a_row10_col2, #T_f9d7a_row10_col4, #T_f9d7a_row10_col6, #T_f9d7a_row11_col6, #T_f9d7a_row11_col7 {
+  background-color: #f6faff;
+  color: #000000;
+}
+#T_f9d7a_row2_col1, #T_f9d7a_row2_col2, #T_f9d7a_row2_col4, #T_f9d7a_row2_col5, #T_f9d7a_row2_col6, #T_f9d7a_row6_col2 {
+  background-color: #f5f9fe;
+  color: #000000;
+}
+#T_f9d7a_row2_col3, #T_f9d7a_row9_col7, #T_f9d7a_row10_col3, #T_f9d7a_row10_col5 {
+  background-color: #f5fafe;
+  color: #000000;
+}
+#T_f9d7a_row3_col1 {
+  background-color: #60a7d2;
+  color: #f1f1f1;
+}
+#T_f9d7a_row3_col2 {
+  background-color: #abd0e6;
+  color: #000000;
+}
+#T_f9d7a_row3_col3 {
+  background-color: #2272b6;
+  color: #f1f1f1;
+}
+#T_f9d7a_row3_col4 {
+  background-color: #549fcd;
+  color: #f1f1f1;
+}
+#T_f9d7a_row3_col5 {
+  background-color: #5da5d1;
+  color: #f1f1f1;
+}
+#T_f9d7a_row3_col6 {
+  background-color: #68acd5;
+  color: #f1f1f1;
+}
+#T_f9d7a_row3_col7 {
+  background-color: #a5cde3;
+  color: #000000;
+}
+#T_f9d7a_row4_col1, #T_f9d7a_row4_col2, #T_f9d7a_row4_col3, #T_f9d7a_row4_col4, #T_f9d7a_row4_col5, #T_f9d7a_row4_col6, #T_f9d7a_row4_col7 {
+  background-color: #08306b;
+  color: #f1f1f1;
+}
+#T_f9d7a_row7_col1 {
+  background-color: #4896c8;
+  color: #f1f1f1;
+}
+#T_f9d7a_row7_col2 {
+  background-color: #84bcdb;
+  color: #000000;
+}
+#T_f9d7a_row7_col3 {
+  background-color: #56a0ce;
+  color: #f1f1f1;
+}
+#T_f9d7a_row7_col4 {
+  background-color: #4090c5;
+  color: #f1f1f1;
+}
+#T_f9d7a_row7_col5 {
+  background-color: #3f8fc5;
+  color: #f1f1f1;
+}
+#T_f9d7a_row7_col6 {
+  background-color: #4997c9;
+  color: #f1f1f1;
+}
+#T_f9d7a_row7_col7 {
+  background-color: #a4cce3;
+  color: #000000;
+}
+#T_f9d7a_row9_col2, #T_f9d7a_row11_col2 {
+  background-color: #f4f9fe;
+  color: #000000;
+}
+</style>
+<table id="T_f9d7a">
+  <thead>
+    <tr>
+      <th class="blank level0" >&nbsp;</th>
+      <th id="T_f9d7a_level0_col0" class="col_heading level0 col0" >count</th>
+      <th id="T_f9d7a_level0_col1" class="col_heading level0 col1" >mean</th>
+      <th id="T_f9d7a_level0_col2" class="col_heading level0 col2" >std</th>
+      <th id="T_f9d7a_level0_col3" class="col_heading level0 col3" >min</th>
+      <th id="T_f9d7a_level0_col4" class="col_heading level0 col4" >25%</th>
+      <th id="T_f9d7a_level0_col5" class="col_heading level0 col5" >50%</th>
+      <th id="T_f9d7a_level0_col6" class="col_heading level0 col6" >75%</th>
+      <th id="T_f9d7a_level0_col7" class="col_heading level0 col7" >max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th id="T_f9d7a_level0_row0" class="row_heading level0 row0" >edad</th>
+      <td id="T_f9d7a_row0_col0" class="data row0 col0" >303.000000</td>
+      <td id="T_f9d7a_row0_col1" class="data row0 col1" >54.438944</td>
+      <td id="T_f9d7a_row0_col2" class="data row0 col2" >9.038662</td>
+      <td id="T_f9d7a_row0_col3" class="data row0 col3" >29.000000</td>
+      <td id="T_f9d7a_row0_col4" class="data row0 col4" >48.000000</td>
+      <td id="T_f9d7a_row0_col5" class="data row0 col5" >56.000000</td>
+      <td id="T_f9d7a_row0_col6" class="data row0 col6" >61.000000</td>
+      <td id="T_f9d7a_row0_col7" class="data row0 col7" >77.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row1" class="row_heading level0 row1" >sexo</th>
+      <td id="T_f9d7a_row1_col0" class="data row1 col0" >303.000000</td>
+      <td id="T_f9d7a_row1_col1" class="data row1 col1" >0.679868</td>
+      <td id="T_f9d7a_row1_col2" class="data row1 col2" >0.467299</td>
+      <td id="T_f9d7a_row1_col3" class="data row1 col3" >0.000000</td>
+      <td id="T_f9d7a_row1_col4" class="data row1 col4" >0.000000</td>
+      <td id="T_f9d7a_row1_col5" class="data row1 col5" >1.000000</td>
+      <td id="T_f9d7a_row1_col6" class="data row1 col6" >1.000000</td>
+      <td id="T_f9d7a_row1_col7" class="data row1 col7" >1.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row2" class="row_heading level0 row2" >dolor_toracico</th>
+      <td id="T_f9d7a_row2_col0" class="data row2 col0" >303.000000</td>
+      <td id="T_f9d7a_row2_col1" class="data row2 col1" >3.158416</td>
+      <td id="T_f9d7a_row2_col2" class="data row2 col2" >0.960126</td>
+      <td id="T_f9d7a_row2_col3" class="data row2 col3" >1.000000</td>
+      <td id="T_f9d7a_row2_col4" class="data row2 col4" >3.000000</td>
+      <td id="T_f9d7a_row2_col5" class="data row2 col5" >3.000000</td>
+      <td id="T_f9d7a_row2_col6" class="data row2 col6" >4.000000</td>
+      <td id="T_f9d7a_row2_col7" class="data row2 col7" >4.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row3" class="row_heading level0 row3" >presion</th>
+      <td id="T_f9d7a_row3_col0" class="data row3 col0" >303.000000</td>
+      <td id="T_f9d7a_row3_col1" class="data row3 col1" >131.689769</td>
+      <td id="T_f9d7a_row3_col2" class="data row3 col2" >17.599748</td>
+      <td id="T_f9d7a_row3_col3" class="data row3 col3" >94.000000</td>
+      <td id="T_f9d7a_row3_col4" class="data row3 col4" >120.000000</td>
+      <td id="T_f9d7a_row3_col5" class="data row3 col5" >130.000000</td>
+      <td id="T_f9d7a_row3_col6" class="data row3 col6" >140.000000</td>
+      <td id="T_f9d7a_row3_col7" class="data row3 col7" >200.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row4" class="row_heading level0 row4" >colesterol</th>
+      <td id="T_f9d7a_row4_col0" class="data row4 col0" >303.000000</td>
+      <td id="T_f9d7a_row4_col1" class="data row4 col1" >246.693069</td>
+      <td id="T_f9d7a_row4_col2" class="data row4 col2" >51.776918</td>
+      <td id="T_f9d7a_row4_col3" class="data row4 col3" >126.000000</td>
+      <td id="T_f9d7a_row4_col4" class="data row4 col4" >211.000000</td>
+      <td id="T_f9d7a_row4_col5" class="data row4 col5" >241.000000</td>
+      <td id="T_f9d7a_row4_col6" class="data row4 col6" >275.000000</td>
+      <td id="T_f9d7a_row4_col7" class="data row4 col7" >564.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row5" class="row_heading level0 row5" >azucar</th>
+      <td id="T_f9d7a_row5_col0" class="data row5 col0" >303.000000</td>
+      <td id="T_f9d7a_row5_col1" class="data row5 col1" >0.148515</td>
+      <td id="T_f9d7a_row5_col2" class="data row5 col2" >0.356198</td>
+      <td id="T_f9d7a_row5_col3" class="data row5 col3" >0.000000</td>
+      <td id="T_f9d7a_row5_col4" class="data row5 col4" >0.000000</td>
+      <td id="T_f9d7a_row5_col5" class="data row5 col5" >0.000000</td>
+      <td id="T_f9d7a_row5_col6" class="data row5 col6" >0.000000</td>
+      <td id="T_f9d7a_row5_col7" class="data row5 col7" >1.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row6" class="row_heading level0 row6" >ecg</th>
+      <td id="T_f9d7a_row6_col0" class="data row6 col0" >303.000000</td>
+      <td id="T_f9d7a_row6_col1" class="data row6 col1" >0.990099</td>
+      <td id="T_f9d7a_row6_col2" class="data row6 col2" >0.994971</td>
+      <td id="T_f9d7a_row6_col3" class="data row6 col3" >0.000000</td>
+      <td id="T_f9d7a_row6_col4" class="data row6 col4" >0.000000</td>
+      <td id="T_f9d7a_row6_col5" class="data row6 col5" >1.000000</td>
+      <td id="T_f9d7a_row6_col6" class="data row6 col6" >2.000000</td>
+      <td id="T_f9d7a_row6_col7" class="data row6 col7" >2.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row7" class="row_heading level0 row7" >frecuencia_max</th>
+      <td id="T_f9d7a_row7_col0" class="data row7 col0" >303.000000</td>
+      <td id="T_f9d7a_row7_col1" class="data row7 col1" >149.607261</td>
+      <td id="T_f9d7a_row7_col2" class="data row7 col2" >22.875003</td>
+      <td id="T_f9d7a_row7_col3" class="data row7 col3" >71.000000</td>
+      <td id="T_f9d7a_row7_col4" class="data row7 col4" >133.500000</td>
+      <td id="T_f9d7a_row7_col5" class="data row7 col5" >153.000000</td>
+      <td id="T_f9d7a_row7_col6" class="data row7 col6" >166.000000</td>
+      <td id="T_f9d7a_row7_col7" class="data row7 col7" >202.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row8" class="row_heading level0 row8" >angina_ejercicio</th>
+      <td id="T_f9d7a_row8_col0" class="data row8 col0" >303.000000</td>
+      <td id="T_f9d7a_row8_col1" class="data row8 col1" >0.326733</td>
+      <td id="T_f9d7a_row8_col2" class="data row8 col2" >0.469794</td>
+      <td id="T_f9d7a_row8_col3" class="data row8 col3" >0.000000</td>
+      <td id="T_f9d7a_row8_col4" class="data row8 col4" >0.000000</td>
+      <td id="T_f9d7a_row8_col5" class="data row8 col5" >0.000000</td>
+      <td id="T_f9d7a_row8_col6" class="data row8 col6" >1.000000</td>
+      <td id="T_f9d7a_row8_col7" class="data row8 col7" >1.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row9" class="row_heading level0 row9" >oldpeak</th>
+      <td id="T_f9d7a_row9_col0" class="data row9 col0" >303.000000</td>
+      <td id="T_f9d7a_row9_col1" class="data row9 col1" >1.039604</td>
+      <td id="T_f9d7a_row9_col2" class="data row9 col2" >1.161075</td>
+      <td id="T_f9d7a_row9_col3" class="data row9 col3" >0.000000</td>
+      <td id="T_f9d7a_row9_col4" class="data row9 col4" >0.000000</td>
+      <td id="T_f9d7a_row9_col5" class="data row9 col5" >0.800000</td>
+      <td id="T_f9d7a_row9_col6" class="data row9 col6" >1.600000</td>
+      <td id="T_f9d7a_row9_col7" class="data row9 col7" >6.200000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row10" class="row_heading level0 row10" >pendiente</th>
+      <td id="T_f9d7a_row10_col0" class="data row10 col0" >303.000000</td>
+      <td id="T_f9d7a_row10_col1" class="data row10 col1" >1.600660</td>
+      <td id="T_f9d7a_row10_col2" class="data row10 col2" >0.616226</td>
+      <td id="T_f9d7a_row10_col3" class="data row10 col3" >1.000000</td>
+      <td id="T_f9d7a_row10_col4" class="data row10 col4" >1.000000</td>
+      <td id="T_f9d7a_row10_col5" class="data row10 col5" >2.000000</td>
+      <td id="T_f9d7a_row10_col6" class="data row10 col6" >2.000000</td>
+      <td id="T_f9d7a_row10_col7" class="data row10 col7" >3.000000</td>
+    </tr>
+    <tr>
+      <th id="T_f9d7a_level0_row11" class="row_heading level0 row11" >target</th>
+      <td id="T_f9d7a_row11_col0" class="data row11 col0" >303.000000</td>
+      <td id="T_f9d7a_row11_col1" class="data row11 col1" >0.937294</td>
+      <td id="T_f9d7a_row11_col2" class="data row11 col2" >1.228536</td>
+      <td id="T_f9d7a_row11_col3" class="data row11 col3" >0.000000</td>
+      <td id="T_f9d7a_row11_col4" class="data row11 col4" >0.000000</td>
+      <td id="T_f9d7a_row11_col5" class="data row11 col5" >0.000000</td>
+      <td id="T_f9d7a_row11_col6" class="data row11 col6" >2.000000</td>
+      <td id="T_f9d7a_row11_col7" class="data row11 col7" >4.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<section id="estadisticas-descriptivas">
+<h3><strong>Estadísticas descriptivas</strong><a class="headerlink" href="#estadisticas-descriptivas" title="Link to this heading">#</a></h3>
+<p>La tabla muestra un resumen estadístico de las variables numéricas y categóricas codificadas del dataset. Incluye métricas como media, desviación estándar, valores mínimos y máximos, así como percentiles (25%, 50% y 75%).</p>
+</section>
+<section id="observaciones-clave">
+<h3><strong>Observaciones clave</strong><a class="headerlink" href="#observaciones-clave" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">edad</span></code></strong>: la media es de ~54 años, con un rango entre 29 y 77. La distribución parece concentrarse en adultos de mediana edad.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">presion</span></code></strong>: promedio de 131 mmHg, con valores entre 94 y 200. Se observan casos de hipertensión en los valores más altos.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">colesterol</span></code></strong>: promedio de 246 mg/dl, pero con un máximo de 564, lo que sugiere presencia de posibles outliers clínicamente poco habituales.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">frecuencia_max</span></code></strong>: media de 149 lpm, con un mínimo de 71 y un máximo de 202, evidenciando variabilidad en la respuesta al esfuerzo.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong>: presenta una media de 1.03, con valores de hasta 6.2, lo que indica diferencias significativas en la depresión del segmento ST.</p></li>
+</ul>
+</section>
+<section id="variables-binarias-categoricas-codificadas">
+<h3><strong>Variables binarias/categóricas codificadas</strong><a class="headerlink" href="#variables-binarias-categoricas-codificadas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sexo</span></code>, <code class="docutils literal notranslate"><span class="pre">azucar</span></code>, <code class="docutils literal notranslate"><span class="pre">angina_ejercicio</span></code></strong>: al ser binarias, muestran medias cercanas a la proporción de casos positivos (ej. sexo=1 ≈ 68% hombres).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">dolor_toracico</span></code>, <code class="docutils literal notranslate"><span class="pre">ecg,</span> <span class="pre">pendiente</span></code>, <code class="docutils literal notranslate"><span class="pre">tal</span></code></strong>: aunque son variables categóricas, aparecen en la tabla ya que están codificadas como enteros. La media y desviación sirven para ver qué categorías predominan.</p></li>
+</ul>
+<p>El análisis estadístico inicial revela <strong>posibles valores atípicos</strong> (ej. colesterol muy alto), así como patrones en variables clave relacionadas con factores de riesgo cardiovascular. Estos hallazgos serán importantes al momento de preparar los datos para modelado.</p>
+</section>
+</section>
+<section id="analisis-de-variables-numericas">
+<h2><strong>5. Análisis de variables numéricas</strong><a class="headerlink" href="#analisis-de-variables-numericas" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">numericas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;edad&quot;</span><span class="p">,</span> <span class="s2">&quot;presion&quot;</span><span class="p">,</span> <span class="s2">&quot;colesterol&quot;</span><span class="p">,</span> <span class="s2">&quot;frecuencia_max&quot;</span><span class="p">,</span> <span class="s2">&quot;oldpeak&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">numericas</span><span class="p">:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;steelblue&quot;</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Distribución de </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;lightblue&quot;</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Outliers en </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/7ac93947de2fd921e8841709cddc8ef0fe82f1e7eb04d6add6395384e6b6fe5e.png" src="_images/7ac93947de2fd921e8841709cddc8ef0fe82f1e7eb04d6add6395384e6b6fe5e.png" />
+<img alt="_images/c15d7fe4871964afda58498947cdb0f1ea9b0dd7b3bf6000fa1568a02018d946.png" src="_images/c15d7fe4871964afda58498947cdb0f1ea9b0dd7b3bf6000fa1568a02018d946.png" />
+<img alt="_images/c0b392a1c65d056922c064c9c3b1ba1851b7caf082271b104a5ab149cd0d6732.png" src="_images/c0b392a1c65d056922c064c9c3b1ba1851b7caf082271b104a5ab149cd0d6732.png" />
+<img alt="_images/dd2c0dcd334416ee1d5efacd8c0c9885727630359c317711e12fc09c3d2c0ed2.png" src="_images/dd2c0dcd334416ee1d5efacd8c0c9885727630359c317711e12fc09c3d2c0ed2.png" />
+<img alt="_images/dcb81805097c9e025851ac905001c4432cd66e3c849a6e45df86f2a0bebdadaa.png" src="_images/dcb81805097c9e025851ac905001c4432cd66e3c849a6e45df86f2a0bebdadaa.png" />
+</div>
+</div>
+<p>A continuación se presentan las distribuciones y detección de outliers para las variables numéricas del dataset.</p>
+<section id="edad-edad">
+<h3><strong>Edad <code class="docutils literal notranslate"><span class="pre">edad</span></code></strong><a class="headerlink" href="#edad-edad" title="Link to this heading">#</a></h3>
+<p>La edad de los pacientes se concentra entre los <strong>40 y 65 años</strong>, con un promedio cercano a los 55.<br />
+La distribución se asemeja a una <strong>curva normal</strong>, aunque presenta una ligera asimetría hacia la izquierda (más adultos jóvenes que mayores extremos).</p>
+<p>En el boxplot se observa que <strong>no hay valores atípicos</strong> relevantes, lo cual indica que los registros de edad son consistentes y realistas en el contexto clínico.</p>
+</section>
+<section id="presion-arterial-en-reposo-presion">
+<h3><strong>Presión arterial en reposo <code class="docutils literal notranslate"><span class="pre">presion</span></code></strong><a class="headerlink" href="#presion-arterial-en-reposo-presion" title="Link to this heading">#</a></h3>
+<p>La presión arterial presenta un promedio alrededor de <strong>130 mmHg</strong>, con la mayoría de valores en el rango <strong>120–140 mmHg</strong>.<br />
+La distribución es relativamente simétrica, pero con una <strong>cola hacia la derecha</strong>, indicando algunos valores más elevados.</p>
+<p>En el boxplot se identifican <strong>outliers por encima de 170 mmHg</strong>, lo cual podría corresponder a pacientes con hipertensión severa. Estos casos son clínicamente plausibles, pero deben revisarse al modelar.</p>
+</section>
+<section id="colesterol-colesterol">
+<h3><strong>Colesterol <code class="docutils literal notranslate"><span class="pre">colesterol</span></code></strong><a class="headerlink" href="#colesterol-colesterol" title="Link to this heading">#</a></h3>
+<p>La variable colesterol muestra una media de <strong>246 mg/dl</strong>, con una mayor concentración entre <strong>200–300 mg/dl</strong>.<br />
+La distribución está sesgada hacia la derecha, mostrando presencia de valores altos.</p>
+<p>En el boxplot se evidencian <strong>outliers importantes (superiores a 400 mg/dl, llegando incluso a 564)</strong>. Estos valores pueden reflejar hipercolesterolemia severa o errores de registro, por lo que conviene analizarlos en mayor detalle.</p>
+</section>
+<section id="frecuencia-cardiaca-maxima-frecuencia-max">
+<h3><strong>Frecuencia cardíaca máxima <code class="docutils literal notranslate"><span class="pre">frecuencia_max</span></code></strong><a class="headerlink" href="#frecuencia-cardiaca-maxima-frecuencia-max" title="Link to this heading">#</a></h3>
+<p>La frecuencia cardíaca máxima alcanzada en las pruebas de esfuerzo tiene un promedio de <strong>149 lpm</strong>, concentrándose entre <strong>130 y 170 lpm</strong>.<br />
+La distribución es bastante simétrica y en forma de campana, con un comportamiento cercano a la normalidad.</p>
+<p>El boxplot revela <strong>pocos outliers</strong> en valores bajos (menores a 80 lpm), que podrían indicar limitaciones en la prueba o condiciones particulares de algunos pacientes.</p>
+</section>
+<section id="depresion-del-st-oldpeak">
+<h3><strong>Depresión del ST <code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong><a class="headerlink" href="#depresion-del-st-oldpeak" title="Link to this heading">#</a></h3>
+<p>La variable <em>oldpeak</em> mide la depresión del segmento ST inducida por ejercicio. La mayoría de los pacientes tiene valores cercanos a <strong>0</strong>, lo que genera una <strong>distribución muy sesgada hacia la derecha</strong>.</p>
+<p>En el boxplot se observan varios <strong>outliers en valores altos (superiores a 4)</strong>, que representan casos con mayor riesgo cardíaco. Estos valores son clínicamente relevantes y podrían ser determinantes en el diagnóstico.</p>
+</section>
+</section>
+<section id="analisis-de-variables-categoricas">
+<h2><strong>6. Análisis de variables categóricas</strong><a class="headerlink" href="#analisis-de-variables-categoricas" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">categoricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sexo&quot;</span><span class="p">,</span> <span class="s2">&quot;dolor_toracico&quot;</span><span class="p">,</span> <span class="s2">&quot;ecg&quot;</span><span class="p">,</span> <span class="s2">&quot;angina_ejercicio&quot;</span><span class="p">,</span> <span class="s2">&quot;pendiente&quot;</span><span class="p">,</span> <span class="s2">&quot;tal&quot;</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">ncols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">))</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">categoricas</span><span class="p">):</span>
+    <span class="n">n_cat</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+    <span class="n">palette</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">color_palette</span><span class="p">(</span><span class="s2">&quot;Blues&quot;</span><span class="p">,</span> <span class="n">n_cat</span><span class="p">)</span>
+    
+    <span class="n">sns</span><span class="o">.</span><span class="n">countplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Distribución de </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Apagar el último eje vacío (posición 8)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">delaxes</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/3c7d9e79cc178aa629fcd44fbe5d8a9c41e4cb7caad248f717ecc305895162dc.png" src="_images/3c7d9e79cc178aa629fcd44fbe5d8a9c41e4cb7caad248f717ecc305895162dc.png" />
+</div>
+</div>
+<p>A continuación se presentan las distribuciones de las variables categóricas del dataset.</p>
+<section id="sexo-sexo">
+<h3><strong>Sexo <code class="docutils literal notranslate"><span class="pre">sexo</span></code></strong><a class="headerlink" href="#sexo-sexo" title="Link to this heading">#</a></h3>
+<p>La variable <em>sexo</em> muestra un predominio de pacientes codificados como <strong>1 (hombres)</strong>, con más de 200 registros, frente a cerca de 100 registros de <strong>0 (mujeres)</strong>.<br />
+Esto refleja un <strong>desbalance de género</strong> en el dataset, lo cual es importante considerar al analizar la prevalencia de la enfermedad.</p>
+</section>
+<section id="dolor-toracico-dolor-toracico">
+<h3><strong>Dolor torácico <code class="docutils literal notranslate"><span class="pre">dolor_toracico</span></code></strong><a class="headerlink" href="#dolor-toracico-dolor-toracico" title="Link to this heading">#</a></h3>
+<p>El tipo de dolor torácico se distribuye en 4 categorías:</p>
+<ul class="simple">
+<li><p>El valor <strong>4</strong> es el más frecuente, seguido por <strong>3</strong> y <strong>2</strong>.</p></li>
+<li><p>La categoría <strong>1</strong> es la menos representada.</p></li>
+</ul>
+<p>Esto sugiere que la mayoría de pacientes reportan <strong>dolores no anginosos o atípicos</strong>, mientras que el dolor típico es menos común en la muestra.</p>
+</section>
+<section id="electrocardiograma-ecg">
+<h3><strong>Electrocardiograma <code class="docutils literal notranslate"><span class="pre">ecg</span></code></strong><a class="headerlink" href="#electrocardiograma-ecg" title="Link to this heading">#</a></h3>
+<p>La variable <em>ecg</em> presenta principalmente los valores <strong>0 (normal)</strong> y <strong>2 (hipertrofia ventricular izquierda)</strong>, casi en igual proporción.<br />
+El valor <strong>1 (anormalidad inespecífica de ST-T)</strong> es poco frecuente.<br />
+Esto indica que la mayoría de pacientes tienen electrocardiogramas considerados normales o con una alteración clara, mientras que los casos intermedios son escasos.</p>
+</section>
+<section id="angina-inducida-por-ejercicio-angina-ejercicio">
+<h3><strong>Angina inducida por ejercicio <code class="docutils literal notranslate"><span class="pre">angina_ejercicio</span></code></strong><a class="headerlink" href="#angina-inducida-por-ejercicio-angina-ejercicio" title="Link to this heading">#</a></h3>
+<p>La mayoría de los pacientes (más de 200) presentan <strong>0 (sin angina inducida por ejercicio)</strong>.<br />
+Un grupo menor, cercano a 100 casos, presenta <strong>1 (sí con angina inducida por ejercicio)</strong>.<br />
+Esto indica que la variable está <strong>desbalanceada</strong>, con predominio de pacientes que no experimentan angina durante el esfuerzo.</p>
+</section>
+<section id="pendiente-del-segmento-st-pendiente">
+<h3><strong>Pendiente del segmento ST <code class="docutils literal notranslate"><span class="pre">pendiente</span></code></strong><a class="headerlink" href="#pendiente-del-segmento-st-pendiente" title="Link to this heading">#</a></h3>
+<p>Los valores <strong>1 y 2</strong> son los más comunes, con distribuciones muy similares.<br />
+El valor <strong>3</strong> es poco frecuente.<br />
+Esto implica que la pendiente del segmento ST suele ser <strong>ascendente o plana</strong>, mientras que los descensos son menos habituales en la muestra.</p>
+</section>
+<section id="talasemia-tal">
+<h3><strong>Talasemia <code class="docutils literal notranslate"><span class="pre">tal</span></code></strong><a class="headerlink" href="#talasemia-tal" title="Link to this heading">#</a></h3>
+<p>La variable <em>tal</em> se distribuye principalmente entre los valores <strong>3 (normal)</strong> y <strong>7 (defecto reversible)</strong>.<br />
+El valor <strong>6 (defecto fijo)</strong> aparece en menor proporción, y además existe un pequeño grupo con valores desconocidos o atípicos.<br />
+Este detalle es importante porque podría requerir un <strong>tratamiento de datos faltantes o codificación especial</strong> antes del modelado.</p>
+</section>
+<section id="diagnostico-de-enfermedad-cardiaca-target">
+<h3><strong>Diagnóstico de enfermedad cardíaca <code class="docutils literal notranslate"><span class="pre">target</span></code></strong><a class="headerlink" href="#diagnostico-de-enfermedad-cardiaca-target" title="Link to this heading">#</a></h3>
+<p>La variable objetivo <em>target</em> presenta la siguiente distribución:</p>
+<ul class="simple">
+<li><p><strong>0 (sin enfermedad)</strong> es la categoría más frecuente, con más de 160 registros.</p></li>
+<li><p>Los valores <strong>1, 2 y 3</strong> tienen frecuencias intermedias y similares.</p></li>
+<li><p>El valor <strong>4</strong> es el menos representado, con apenas unas decenas de registros.</p></li>
+</ul>
+<p>Esto indica un <strong>desbalance en la variable dependiente</strong>, donde la ausencia de enfermedad es la clase predominante. Será necesario considerar este aspecto en la fase de modelado, para evitar sesgos en los algoritmos de clasificación.</p>
+</section>
+</section>
+<section id="mapa-de-correlaciones-entre-variables-numericas">
+<h2><strong>7. Mapa de correlaciones entre variables numéricas</strong><a class="headerlink" href="#mapa-de-correlaciones-entre-variables-numericas" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">numericas</span> <span class="o">+</span> <span class="p">[</span><span class="s2">&quot;target&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">(),</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Mapa de correlaciones entre variables numéricas&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b83072679fa6a3075aed21a988ffe720bd5bb37b83ed9cdaf2949a876271e072.png" src="_images/b83072679fa6a3075aed21a988ffe720bd5bb37b83ed9cdaf2949a876271e072.png" />
+</div>
+</div>
+<p>El mapa de calor muestra las correlaciones entre las variables numéricas y la variable objetivo (<em>target</em>).</p>
+<section id="observaciones-principales">
+<h3><strong>Observaciones principales</strong><a class="headerlink" href="#observaciones-principales" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Edad</span></code></strong> presenta una correlación positiva baja con <em>target</em> (0.22), lo que indica que los pacientes de mayor edad tienden ligeramente a presentar más casos de enfermedad.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Presión</span> <span class="pre">arterial</span></code></strong> muestra una correlación muy baja (0.16) con <em>target</em>, por lo que su influencia directa en el diagnóstico no parece fuerte.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Colesterol</span></code></strong> apenas se relaciona con <em>target</em> (0.07), lo que sugiere que no es un predictor tan determinante en este dataset.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Frecuencia</span> <span class="pre">cardíaca</span> <span class="pre">máxima</span></code></strong> presenta una <strong>correlación negativa moderada (-0.42)</strong> con <em>target</em>: a menor frecuencia alcanzada, mayor probabilidad de enfermedad. Esta variable parece relevante.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Oldpeak</span></code></strong> tiene la <strong>correlación positiva más alta (0.50)</strong> con <em>target</em>, mostrando que una mayor depresión del ST durante el ejercicio se asocia fuertemente con la presencia de enfermedad cardíaca.</p></li>
+</ul>
+<p>El análisis de correlación sugiere que las variables más informativas para predecir la enfermedad cardíaca en este dataset son <strong>oldpeak</strong> (relación positiva) y <strong>frecuencia_max</strong> (relación negativa). Variables como colesterol y presión tienen una contribución mucho menor al modelo.</p>
+</section>
+</section>
+<section id="analisis-bivariado">
+<h2><strong>8. Analisis Bivariado</strong><a class="headerlink" href="#analisis-bivariado" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># relación entre edad y target</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;edad&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribución de la edad según diagnóstico (target)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># colesterol vs. target</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">&quot;target&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;colesterol&quot;</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Colesterol según diagnóstico (target)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/1a42933d0d050e72dbe910772b921d1894ed1339dfb1711a03474ab9e0fefd71.png" src="_images/1a42933d0d050e72dbe910772b921d1894ed1339dfb1711a03474ab9e0fefd71.png" />
+<img alt="_images/59862c4fd458da728ff608d016671ed5e127fcbdd632c5451aa5cf954488a78c.png" src="_images/59862c4fd458da728ff608d016671ed5e127fcbdd632c5451aa5cf954488a78c.png" />
+</div>
+</div>
+<section id="edad-vs-target">
+<h3><strong><code class="docutils literal notranslate"><span class="pre">Edad</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Target</span></code></strong><a class="headerlink" href="#edad-vs-target" title="Link to this heading">#</a></h3>
+<p>El gráfico muestra que:</p>
+<ul class="simple">
+<li><p>Los pacientes sin enfermedad cardíaca (<em>target = 0</em>) presentan una mediana de edad más baja (~52 años).</p></li>
+<li><p>A medida que aumenta la severidad de la enfermedad (<em>target = 1 a 4</em>), la mediana de edad tiende a ser mayor (cercana a los 58–60 años).</p></li>
+<li><p>Se observan <strong>outliers</strong> en varios niveles, especialmente en <em>target = 2</em>, con edades por debajo de los 45 años.</p></li>
+</ul>
+<p>Esto sugiere que la <strong>edad es un factor de riesgo relevante</strong>, ya que los casos más graves tienden a presentarse en personas de mayor edad.</p>
+</section>
+<section id="colesterol-vs-target">
+<h3><strong><code class="docutils literal notranslate"><span class="pre">Colesterol</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Target</span></code></strong><a class="headerlink" href="#colesterol-vs-target" title="Link to this heading">#</a></h3>
+<p>El análisis revela que:</p>
+<ul class="simple">
+<li><p>Los niveles de colesterol tienen medianas relativamente similares entre los distintos grupos de <em>target</em>.</p></li>
+<li><p>Existen numerosos <strong>outliers</strong>, con valores que superan los 400–500 mg/dl, lo cual es clínicamente inusual.</p></li>
+<li><p>No se aprecia una tendencia clara de aumento o disminución del colesterol en función del diagnóstico.</p></li>
+</ul>
+<p>Esto indica que, en este dataset, el <strong>colesterol no parece ser un diferenciador fuerte</strong> entre los niveles de severidad de la enfermedad cardíaca, aunque sí presenta casos extremos que deben considerarse en el tratamiento de datos.</p>
+<p>La <strong>edad</strong> muestra una relación más clara con el diagnóstico que el <strong>colesterol</strong>. Mientras la edad aumenta con la severidad de la enfermedad, los niveles de colesterol no muestran un pat</p>
+</section>
+</section>
+<section id="deteccion-de-outliers-con-iqr">
+<h2><strong>9. Detección de outliers con IQR</strong><a class="headerlink" href="#deteccion-de-outliers-con-iqr" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">outliers_info</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">numericas</span><span class="p">:</span>
+    <span class="n">Q1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+    <span class="n">Q3</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+    <span class="n">IQR</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">-</span> <span class="n">Q1</span>
+    <span class="n">limite_inferior</span> <span class="o">=</span> <span class="n">Q1</span> <span class="o">-</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">IQR</span>
+    <span class="n">limite_superior</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">IQR</span>
+    
+    <span class="c1"># Conteo de outliers</span>
+    <span class="n">outliers</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">limite_inferior</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">limite_superior</span><span class="p">)][</span><span class="n">col</span><span class="p">]</span>
+    <span class="n">outliers_info</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">outliers</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Número de outliers detectados por variable:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">outliers_info</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Número de outliers detectados por variable:
+ {&#39;edad&#39;: 0, &#39;presion&#39;: 9, &#39;colesterol&#39;: 5, &#39;frecuencia_max&#39;: 1, &#39;oldpeak&#39;: 5}
+</pre></div>
+</div>
+</div>
+</div>
+<p>El análisis de outliers mediante el método del rango intercuartílico (IQR) arroja los siguientes resultados:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Edad</span></code></strong>: No se detectaron outliers, lo que indica que los valores de esta variable están bien distribuidos dentro de los límites esperados.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Presión</span> <span class="pre">arterial</span></code></strong>: Se identificaron <strong>9 valores atípicos</strong>, lo que sugiere la presencia de algunos pacientes con niveles de presión significativamente más altos o bajos que el rango típico.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Colesterol</span></code></strong>: Se encontraron <strong>5 outliers</strong>, posiblemente relacionados con registros de colesterol extremadamente elevados.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Frecuencia</span> <span class="pre">máxima</span> <span class="pre">alcanzada</span></code></strong>: Solo se detectó <strong>1 outlier</strong>, lo que indica que la variable es bastante estable en la mayoría de los casos.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Oldpeak</span></code></strong>: Se hallaron <strong>5 valores atípicos</strong>, mostrando que existen pacientes con depresión del ST durante el ejercicio en niveles inusuales.</p></li>
+</ul>
+<p>En general, las variables más afectadas por valores atípicos son <strong><code class="docutils literal notranslate"><span class="pre">presión</span> <span class="pre">arterial</span></code>, <code class="docutils literal notranslate"><span class="pre">colesterol</span></code> y <code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong>. Estos casos requieren revisión, ya que podrían deberse a errores de registro o representar condiciones clínicas particulares. En el modelado, se recomienda evaluar si conviene <strong>mantenerlos, transformarlos o eliminarlos</strong>, dependiendo de su impacto en el desempeño del modelo.</p>
+</section>
+<section id="deteccion-visual-de-outliers-en-variables-numericas">
+<h2><strong>10. Detección visual de outliers en variables numéricas</strong><a class="headerlink" href="#deteccion-visual-de-outliers-en-variables-numericas" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="n">numericas</span><span class="p">],</span> <span class="n">orient</span><span class="o">=</span><span class="s2">&quot;h&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Blues&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Detección visual de outliers en variables numéricas&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/a72d858284805d93707123917be77e6446d5057f5034ecd9fdde75d929cf9bb8.png" src="_images/a72d858284805d93707123917be77e6446d5057f5034ecd9fdde75d929cf9bb8.png" />
+</div>
+</div>
+<p>El gráfico de boxplots comparativos permite identificar de manera clara la presencia de valores atípicos en las variables numéricas:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Edad</span></code></strong>: No se observan outliers significativos, confirmando lo hallado previamente con el método IQR.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Presión</span> <span class="pre">arterial</span></code></strong>: Se identifican varios outliers hacia valores altos (superiores a 180–200), lo cual puede corresponder a pacientes con hipertensión severa o registros inusuales.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Colesterol</span></code></strong>: Presenta varios outliers extremos, con valores que superan los 400 e incluso alcanzan más de 500 mg/dl, lo que es clínicamente muy elevado y debe revisarse.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Frecuencia</span> <span class="pre">máxima</span></code></strong>: Solo se observa un outlier aislado en valores bajos (~70), lo que indica un caso atípico pero no frecuente.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Oldpeak</span></code></strong>: Se detectan algunos outliers hacia valores altos (&gt;4), lo cual refleja casos inusuales de depresión del ST en el electrocardiograma.</p></li>
+</ul>
+<p>La visualización confirma que los outliers más relevantes se concentran en las variables <strong><code class="docutils literal notranslate"><span class="pre">presión</span></code>, <code class="docutils literal notranslate"><span class="pre">arterial</span></code>, <code class="docutils literal notranslate"><span class="pre">colesterol</span></code> y <code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong>. Estos casos requieren un análisis cuidadoso, ya que pueden ser <strong>valores clínicamente válidos</strong> o <strong>errores de medición</strong>. Para el modelado, es recomendable probar estrategias como <strong>winsorización, transformación logarítmica o análisis con y sin outliers</strong>, a fin de evaluar su impacto en el desempeño del modelo.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>Clasificación de Enfermedades Cardíacas con Modelos Bayesianos</strong></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Modelo_Bayes_.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>MODELO DE CLASIFICACION BAYESIANO</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias"><strong>Librerias</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#carga-de-la-base-de-datos"><strong>1. Carga de la base de datos</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vista-inicial-del-dataset"><strong>2. Vista inicial del dataset</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-categoricas"><strong>Variables categóricas</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-numericas"><strong>Variables numéricas</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deteccion-de-datos-faltantes"><strong>3. Deteccion de datos faltantes</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-descriptivo"><strong>4. Analisis Descriptivo</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estadisticas-descriptivas"><strong>Estadísticas descriptivas</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones-clave"><strong>Observaciones clave</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#variables-binarias-categoricas-codificadas"><strong>Variables binarias/categóricas codificadas</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-variables-numericas"><strong>5. Análisis de variables numéricas</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edad-edad"><strong>Edad <code class="docutils literal notranslate"><span class="pre">edad</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#presion-arterial-en-reposo-presion"><strong>Presión arterial en reposo <code class="docutils literal notranslate"><span class="pre">presion</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#colesterol-colesterol"><strong>Colesterol <code class="docutils literal notranslate"><span class="pre">colesterol</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#frecuencia-cardiaca-maxima-frecuencia-max"><strong>Frecuencia cardíaca máxima <code class="docutils literal notranslate"><span class="pre">frecuencia_max</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#depresion-del-st-oldpeak"><strong>Depresión del ST <code class="docutils literal notranslate"><span class="pre">oldpeak</span></code></strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-variables-categoricas"><strong>6. Análisis de variables categóricas</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sexo-sexo"><strong>Sexo <code class="docutils literal notranslate"><span class="pre">sexo</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dolor-toracico-dolor-toracico"><strong>Dolor torácico <code class="docutils literal notranslate"><span class="pre">dolor_toracico</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#electrocardiograma-ecg"><strong>Electrocardiograma <code class="docutils literal notranslate"><span class="pre">ecg</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#angina-inducida-por-ejercicio-angina-ejercicio"><strong>Angina inducida por ejercicio <code class="docutils literal notranslate"><span class="pre">angina_ejercicio</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pendiente-del-segmento-st-pendiente"><strong>Pendiente del segmento ST <code class="docutils literal notranslate"><span class="pre">pendiente</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#talasemia-tal"><strong>Talasemia <code class="docutils literal notranslate"><span class="pre">tal</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagnostico-de-enfermedad-cardiaca-target"><strong>Diagnóstico de enfermedad cardíaca <code class="docutils literal notranslate"><span class="pre">target</span></code></strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mapa-de-correlaciones-entre-variables-numericas"><strong>7. Mapa de correlaciones entre variables numéricas</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones-principales"><strong>Observaciones principales</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-bivariado"><strong>8. Analisis Bivariado</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#edad-vs-target"><strong><code class="docutils literal notranslate"><span class="pre">Edad</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Target</span></code></strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#colesterol-vs-target"><strong><code class="docutils literal notranslate"><span class="pre">Colesterol</span></code> vs. <code class="docutils literal notranslate"><span class="pre">Target</span></code></strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deteccion-de-outliers-con-iqr"><strong>9. Detección de outliers con IQR</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deteccion-visual-de-outliers-en-variables-numericas"><strong>10. Detección visual de outliers en variables numéricas</strong></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Mariana Franco, Jerónimo Domínguez, Juan Andrés Ramos
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
